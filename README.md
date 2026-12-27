@@ -74,6 +74,11 @@ engines (C#/C++/Lua) vallen buiten bereik — die hebben hun eigen tooling.
 Gebruik `low`/`medium` voor productie en draai de tool ná je minifier (of zet
 minify uit voor die modules), anders strippt die de injecties weg.
 
+Werk je in een native engine (Unity/Unreal/Godot/Roblox/GameMaker)? Zie
+`docs/NATIVE_ENGINES.md` voor de juiste aanpak per engine en de losse
+[game-protection-kit](https://github.com/Ryu-Cyber66/game-protection-kit) voor
+detectie, een report-server en de juridische aanpak.
+
 ## Voorbeeld: server + obfuscatie samen
 
 `examples/server-authority/` toont hoe je dit combineert met een autoritatieve
