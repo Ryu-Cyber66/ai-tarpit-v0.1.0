@@ -3,9 +3,9 @@
 Alle noemenswaardige wijzigingen aan dit project worden hier vastgelegd.
 Dit project volgt [Semantic Versioning](https://semver.org/lang/nl/).
 
-## [0.1.0] — 2026-12-27
+## [1.0.0] — 2026-12-27
 
-Eerste release van ai-tarpit — build-time obfuscatielaag voor JS/TS-games.
+Eerste stabiele release van ai-tarpit — build-time obfuscatielaag voor JS/TS-games.
 
 ### Features
 - Hernoeming, runtime-opaque predicates en control-flow flattening over alle
@@ -27,4 +27,4 @@ Eerste release van ai-tarpit — build-time obfuscatielaag voor JS/TS-games.
   engines (Unity/Unreal/Godot/Roblox/GameMaker). Houd beslissende logica
   serverside.
 
-[0.1.0]: https://github.com/Ryu-Cyber66/ai-tarpit/releases/tag/v0.1.0
+[1.0.0]: https://github.com/Ryu-Cyber66/ai-tarpit/releases/tag/v1.0.0
