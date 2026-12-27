@@ -1,0 +1,9 @@
+{
+  "inputDir": "./sample-src",
+  "outputDir": "./sample-dist",
+  "mapFile": "./private-tarpit-map.json",
+  "intensity": "medium",
+  "maxBloatPercent": 50,
+  "seed": 4242,
+  "exclude": ["node_modules", ".test.ts", ".spec.ts"]
+}

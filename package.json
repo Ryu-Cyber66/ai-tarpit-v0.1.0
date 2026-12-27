@@ -1,0 +1,52 @@
+{
+  "name": "ai-tarpit",
+  "version": "0.1.0",
+  "description": "Build-time anti-AI-cloning & obfuscation layer for indie games",
+  "license": "MIT",
+  "keywords": [
+    "obfuscation",
+    "anti-cloning",
+    "gamedev",
+    "indie",
+    "babel",
+    "vite-plugin",
+    "control-flow-flattening"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ryu-Cyber66/ai-tarpit.git"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "ai-tarpit": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/cli.ts",
+    "test": "ts-node --transpile-only test/verify.ts",
+    "benchmark": "ts-node --transpile-only test/benchmark.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@babel/generator": "^7.25.0",
+    "@babel/parser": "^7.25.0",
+    "@babel/traverse": "^7.25.0",
+    "@babel/types": "^7.25.0"
+  },
+  "devDependencies": {
+    "@types/babel__generator": "^7.6.8",
+    "@types/babel__traverse": "^7.20.6",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  }
+}

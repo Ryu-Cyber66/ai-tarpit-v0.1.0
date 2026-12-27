@@ -1,0 +1,8 @@
+node_modules/
+dist/
+sample-dist/
+private-tarpit-map.json
+private-tarpit-map.json.sources/
+*.map
+*.log
+.DS_Store
