@@ -51,6 +51,12 @@ export default { plugins: [aiTarpitPlugin({ intensity: "medium", seed: 4242 })] 
 | `seed` | reproduceerbaar; per bestand afgeleid |
 | `exclude` | padsegmenten / bestandsnaam-delen om over te slaan |
 
+## Voorbeeld: server + obfuscatie samen
+
+`examples/server-authority/` toont hoe je dit combineert met een autoritatieve
+server (Laag 1): de client stuurt alleen intenties, de server rekent score en
+economie. Zelfs een volledig gedeobfusqueerde client levert dan niets op.
+
 ## Belangrijke beperkingen (lees dit)
 
 - **Obfuscatie is een drempel, geen bescherming.** Renaming en flow-flattening
