@@ -7,7 +7,7 @@ gebruikt)? Meld het privé, niet via een publieke issue:
 
 - Gebruik GitHub's **private vulnerability reporting** (tab *Security* →
   *Report a vulnerability*), of
-- mail naar **[JOUW-CONTACT-EMAIL]**.
+- mail naar **pentestcity.dev@gmail.com**.
 
 Vermeld: versie/commit, reproductiestappen, en de impact. Je krijgt een reactie
 zodra het bekeken is; graag geen publieke disclosure tot er een fix is.
