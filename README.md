@@ -51,6 +51,29 @@ export default { plugins: [aiTarpitPlugin({ intensity: "medium", seed: 4242 })] 
 | `seed` | reproduceerbaar; per bestand afgeleid |
 | `exclude` | padsegmenten / bestandsnaam-delen om over te slaan |
 
+## Voor welke engines werkt dit?
+
+Vuistregel: **alles wat uiteindelijk JavaScript/TypeScript draait.** Native
+engines (C#/C++/Lua) vallen buiten bereik — die hebben hun eigen tooling.
+
+| Engine / stack | Werkt? | Opmerking |
+|---|---|---|
+| Vanilla JS/TS, Canvas, WebGL | ✅ | kerngeval |
+| Phaser, PixiJS, Three.js, Babylon.js | ✅ | JS/TS-bundles |
+| PlayCanvas | ✅ | JS |
+| Cocos Creator (TypeScript) | ✅ | scripts zijn TS/JS |
+| Electron / NW.js (desktop) | ✅ | let op Electron-hardening, zie PROTECTION.md |
+| Capacitor / Cordova (hybride) | ⚠️ | JS draait; let op bundler-/minify-volgorde |
+| React Native | ⚠️ | JS-logica wel; native modules niet |
+| Unity (C# / IL2CPP) | ❌ | gebruik IL2CPP + native obfuscator |
+| Unreal (C++) | ❌ | native packing/obfuscatie |
+| Godot (GDScript / C#) | ❌ | andere toolchain |
+| Roblox (Luau) | ❌ | logica in serverscripts + DMCA |
+| GameMaker, Defold, native mobile | ❌ | geen JS/TS-output |
+
+Gebruik `low`/`medium` voor productie en draai de tool ná je minifier (of zet
+minify uit voor die modules), anders strippt die de injecties weg.
+
 ## Voorbeeld: server + obfuscatie samen
 
 `examples/server-authority/` toont hoe je dit combineert met een autoritatieve
