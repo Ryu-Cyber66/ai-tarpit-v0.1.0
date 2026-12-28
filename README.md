@@ -1,36 +1,41 @@
 # ai-tarpit
 
-Build-time obfuscatielaag voor JavaScript/TypeScript-games, bedoeld om het
-**lezen en klonen van client-side code lastiger te maken**. Geen DRM, geen slot.
+**English** · [Nederlands](README.nl.md)
 
-## Wat het doet
+> ### ▶ See it work before you install
+> Watch readable game code get scrambled, and see why your server still has to keep the score.
+> **[Watch in English](https://youtu.be/RoGlVUSoTgA)** · **[Bekijk in het Nederlands](https://youtu.be/fSHjTCwEmA0)**
 
-1. **Semantische misleiding** — hernoemt interne (niet-geëxporteerde) functies,
-   benoemde function-expressions en (bij `high`) lokale variabelen naar
-   procedureel gegenereerde, misleidende gamedev-namen. Botst nooit met
-   bestaande bindings.
-2. **Opaque predicates + decoys** — injecteert runtime-afhankelijke,
-   betrouwbaar-false checks met realistische dode spellogica. Omdat ze van
-   runtime-waarden afhangen, vouwt een minifier ze niet statisch weg.
-3. **Control-flow flattening** — wikkelt functie-bodies in een `while/switch`
-   state-dispatcher met gegarandeerd unieke states. Werkt op functie-declaraties,
-   function-expressions, arrows en class-/object-methods; top-level `const`/`let`
-   wordt veilig gehoist. Generators en constructors worden overgeslagen.
-4. **Canary (uit)** — plaatst een per-file unieke integriteits-helper. **Wordt
-   bewust niet aangeroepen**: een live zelf-check die faalt bij manipulatie kan
-   je game laten vastlopen. Aansluiten is een expliciete ontwerpkeuze.
+A build-time obfuscation layer for JavaScript/TypeScript games, meant to make
+**reading and cloning client-side code harder**. Not DRM, not a lock.
 
-## Gebruik
+## What it does
+
+1. **Semantic misdirection**: renames internal (non-exported) functions, named
+   function expressions and (at `high`) local variables to procedurally
+   generated, misleading gamedev names. Never collides with existing bindings.
+2. **Opaque predicates + decoys**: injects runtime-dependent checks that are
+   reliably false, with realistic dead game logic. Because they depend on
+   runtime values, a minifier can't statically fold them away.
+3. **Control-flow flattening**: wraps function bodies in a `while/switch` state
+   dispatcher with guaranteed unique states. Works on function declarations,
+   function expressions, arrows and class/object methods; top-level `const`/`let`
+   is hoisted safely. Generators and constructors are skipped.
+4. **Canary (off)**: places a per-file unique integrity helper. **It is
+   deliberately not called**: a live self-check that fails on tampering can
+   make your game hang. Wiring it up is an explicit design choice.
+
+## Usage
 
 ```bash
 npm install
-npm run build        # compileert naar dist/
-npm run dev          # draait de CLI op tarpit.config.json
-npm test             # semantiek-check (origineel vs getransformeerd)
-npm run benchmark    # grootte/tijd per intensiteit
+npm run build        # compiles to dist/
+npm run dev          # runs the CLI on tarpit.config.json
+npm test             # semantics check (original vs transformed)
+npm run benchmark    # size/time per intensity
 ```
 
-Of als Vite-plugin:
+Or as a Vite plugin:
 
 ```ts
 import { aiTarpitPlugin } from "ai-tarpit";
@@ -39,60 +44,61 @@ export default { plugins: [aiTarpitPlugin({ intensity: "medium", seed: 4242 })] 
 
 ## Config (`tarpit.config.json`)
 
-| sleutel | betekenis |
+| key | meaning |
 |---|---|
-| `inputDir` / `outputDir` | bron en doel (output mag niet in/gelijk aan input) |
-| `mapFile` | privé rename-mapping (buiten `outputDir` houden) |
+| `inputDir` / `outputDir` | source and target (output must not be in or equal to input) |
+| `mapFile` | private rename mapping (keep it outside `outputDir`) |
 | `intensity` | `low` \| `medium` \| `high` |
-| `maxBloatPercent` | drempel voor de waarschuwing |
-| `failOnBloat` | build laten falen boven de drempel |
-| `compact` | whitespace strippen (losgekoppeld van intensity) |
-| `emitSourceMap` | privé sourcemaps naast `mapFile` (best-effort na de rewrites) |
-| `seed` | reproduceerbaar; per bestand afgeleid |
-| `exclude` | padsegmenten / bestandsnaam-delen om over te slaan |
+| `maxBloatPercent` | threshold for the warning |
+| `failOnBloat` | fail the build above the threshold |
+| `compact` | strip whitespace (independent of intensity) |
+| `emitSourceMap` | private sourcemaps next to `mapFile` (best effort after the rewrites) |
+| `seed` | reproducible; derived per file |
+| `exclude` | path segments / file name parts to skip |
 
-## Voor welke engines werkt dit?
+## Which engines does this work for?
 
-Vuistregel: **alles wat uiteindelijk JavaScript/TypeScript draait.** Native
-engines (C#/C++/Lua) vallen buiten bereik — die hebben hun eigen tooling.
+Rule of thumb: **anything that ends up running JavaScript/TypeScript.** Native
+engines (C#/C++/Lua) are out of scope; they have their own tooling.
 
-| Engine / stack | Werkt? | Opmerking |
+| Engine / stack | Works? | Note |
 |---|---|---|
-| Vanilla JS/TS, Canvas, WebGL | ✅ | kerngeval |
-| Phaser, PixiJS, Three.js, Babylon.js | ✅ | JS/TS-bundles |
+| Vanilla JS/TS, Canvas, WebGL | ✅ | core case |
+| Phaser, PixiJS, Three.js, Babylon.js | ✅ | JS/TS bundles |
 | PlayCanvas | ✅ | JS |
-| Cocos Creator (TypeScript) | ✅ | scripts zijn TS/JS |
-| Electron / NW.js (desktop) | ✅ | let op Electron-hardening, zie PROTECTION.md |
-| Capacitor / Cordova (hybride) | ⚠️ | JS draait; let op bundler-/minify-volgorde |
-| React Native | ⚠️ | JS-logica wel; native modules niet |
-| Unity (C# / IL2CPP) | ❌ | gebruik IL2CPP + native obfuscator |
-| Unreal (C++) | ❌ | native packing/obfuscatie |
-| Godot (GDScript / C#) | ❌ | andere toolchain |
-| Roblox (Luau) | ❌ | logica in serverscripts + DMCA |
-| GameMaker, Defold, native mobile | ❌ | geen JS/TS-output |
+| Cocos Creator (TypeScript) | ✅ | scripts are TS/JS |
+| Electron / NW.js (desktop) | ✅ | mind Electron hardening, see PROTECTION.md |
+| Capacitor / Cordova (hybrid) | ⚠️ | JS runs; watch bundler/minify order |
+| React Native | ⚠️ | JS logic yes; native modules no |
+| Unity (C# / IL2CPP) | ❌ | use IL2CPP + a native obfuscator |
+| Unreal (C++) | ❌ | native packing/obfuscation |
+| Godot (GDScript / C#) | ❌ | different toolchain |
+| Roblox (Luau) | ❌ | keep logic in server scripts + DMCA |
+| GameMaker, Defold, native mobile | ❌ | no JS/TS output |
 
-Gebruik `low`/`medium` voor productie en draai de tool ná je minifier (of zet
-minify uit voor die modules), anders strippt die de injecties weg.
+Use `low`/`medium` for production and run the tool after your minifier (or turn
+minify off for those modules), otherwise the minifier strips the injections.
 
-Werk je in een native engine (Unity/Unreal/Godot/Roblox/GameMaker)? Zie
-`docs/NATIVE_ENGINES.md` voor de juiste aanpak per engine en de losse
-[game-protection-kit](https://github.com/Ryu-Cyber66/game-protection-kit) voor
-detectie, een report-server en de juridische aanpak.
+Working in a native engine (Unity/Unreal/Godot/Roblox/GameMaker)? See
+`docs/NATIVE_ENGINES.md` for the right approach per engine, and the separate
+[game-protection-kit](https://github.com/Ryu-Cyber66/game-protection-kit) for
+detection, a report server and the legal route. (The docs in `docs/` are still
+in Dutch.)
 
-## Voorbeeld: server + obfuscatie samen
+## Example: server + obfuscation together
 
-`examples/server-authority/` toont hoe je dit combineert met een autoritatieve
-server (Laag 1): de client stuurt alleen intenties, de server rekent score en
-economie. Zelfs een volledig gedeobfusqueerde client levert dan niets op.
+`examples/server-authority/` shows how to combine this with an authoritative
+server (layer 1): the client only sends intentions, the server computes score
+and economy. Even a fully deobfuscated client then gains nothing.
 
-## Belangrijke beperkingen (lees dit)
+## Important limitations (read this)
 
-- **Obfuscatie is een drempel, geen bescherming.** Renaming en flow-flattening
-  worden door tools (wakaru, humanify) en LLM's grotendeels teruggedraaid.
-- **Alleen JS/TS.** Native builds (Unity/IL2CPP, Unreal/C++, Godot) raakt dit niet.
-- **Een minifier ná deze stap** kan dode takken weer wegstrippen; controleer je
-  echte buildoutput.
-- **Kloning is meestal geen codediefstal** maar namaak van idee/art/mechanics —
-  daar helpt obfuscatie niet tegen.
-- **De enige harde bescherming van logica is serverside houden.** Combineer dit
-  met een autoritatieve server voor alles wat telt.
+- **Obfuscation is a hurdle, not protection.** Renaming and flow flattening are
+  largely reversed by tools (wakaru, humanify) and LLMs.
+- **JS/TS only.** Native builds (Unity/IL2CPP, Unreal/C++, Godot) are not affected.
+- **A minifier after this step** can strip dead branches again; check your real
+  build output.
+- **Cloning is usually not code theft** but copying of idea, art and mechanics.
+  Obfuscation doesn't help against that.
+- **The only hard protection for logic is keeping it server-side.** Combine this
+  with an authoritative server for everything that matters.
